@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FaceLoom Download</title>
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --ink: #1d211f;
+        --muted: #667067;
+        --line: #d8d0c2;
+        --accent: #0d7c66;
+        --accent2: #c56b2c;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 36px 0 56px;
+      }
+      .hero {
+        min-height: 82vh;
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1.2fr);
+        gap: 28px;
+        align-items: center;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 8px;
+        background: #192520;
+        color: #fff8ed;
+        font-weight: 900;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(44px, 8vw, 84px);
+        line-height: 0.9;
+        margin: 0 0 16px;
+        letter-spacing: 0;
+      }
+      p {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      a.button {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px;
+        border-radius: 6px;
+        color: #fff;
+        background: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      a.button.secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .preview {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 18px 48px rgba(29, 33, 31, 0.16);
+      }
+      .preview img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: -6vh;
+      }
+      .fact {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      .fact strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          padding-top: 24px;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+          margin-top: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="mark">FL</div>
+          <h1>FaceLoom</h1>
+          <p>Local face clustering and photo sorting for large personal image libraries.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Its-ze/faceloom/releases/latest/download/faceloom-windows-latest.zip">Download Windows ZIP</a>
+            <a class="button secondary" href="https://github.com/Its-ze/faceloom">Source</a>
+          </div>
+        </div>
+        <div class="preview">
+          <img src="assets/faceloom-preview.png" alt="FaceLoom app preview" />
+        </div>
+      </section>
+      <section class="facts">
+        <div class="fact"><strong>Local</strong><span>Scans and thumbnails stay on your machine.</span></div>
+        <div class="fact"><strong>Correlated</strong><span>YuNet detection plus SFace identity grouping.</span></div>
+        <div class="fact"><strong>Updatable</strong><span>Checks GitHub Releases and applies ZIP updates in place.</span></div>
+      </section>
+    </main>
+  </body>
+</html>

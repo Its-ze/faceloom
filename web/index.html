@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FaceLoom</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark">FL</div>
+          <div>
+            <h1>FaceLoom</h1>
+            <p id="versionLabel">Local face curation</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <label for="rootsInput">Folders</label>
+          <textarea id="rootsInput" spellcheck="false" placeholder="Add one folder path per line"></textarea>
+          <div class="quick-grid">
+            <button data-path="~\Pictures">Pictures</button>
+            <button data-path="~\Downloads">Downloads</button>
+            <button data-path="~\Desktop">Desktop</button>
+          </div>
+        </section>
+
+        <section class="panel compact">
+          <div class="control-row">
+            <label for="thresholdInput">Correlation</label>
+            <output id="thresholdValue">0.46</output>
+          </div>
+          <input id="thresholdInput" type="range" min="0.25" max="0.75" step="0.01" value="0.46" />
+          <div class="split-row">
+            <label>
+              Max images
+              <input id="maxImagesInput" type="number" min="0" step="50" value="0" />
+            </label>
+            <label>
+              Min detect
+              <input id="minDetectionInput" type="number" min="0.4" max="0.99" step="0.01" value="0.70" />
+            </label>
+          </div>
+          <label class="check-row">
+            <input id="recursiveInput" type="checkbox" checked />
+            Include subfolders
+          </label>
+          <button id="scanButton" class="primary">Scan faces</button>
+          <div id="progressText" class="progress-text">Idle</div>
+        </section>
+
+        <section class="panel compact">
+          <label for="exportPathInput">Export folder</label>
+          <input id="exportPathInput" type="text" value="~\FaceLoom Exports" />
+          <button id="exportSelectedButton">Export selected</button>
+          <button id="exportAllButton">Export all clusters</button>
+          <div id="exportText" class="progress-text"></div>
+        </section>
+
+        <section class="panel compact">
+          <button id="checkUpdateButton">Check for update</button>
+          <button id="applyUpdateButton" disabled>Apply update</button>
+          <div id="updateText" class="progress-text"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="stat-grid">
+            <div><span id="imageCount">0</span><small>images</small></div>
+            <div><span id="faceCount">0</span><small>faces</small></div>
+            <div><span id="clusterCount">0</span><small>people</small></div>
+            <div><span id="elapsedCount">0s</span><small>scan</small></div>
+          </div>
+          <div class="toolbar">
+            <label>
+              Sort
+              <select id="sortSelect">
+                <option value="count">Most faces</option>
+                <option value="quality">Best quality</option>
+                <option value="similarity">Tightest match</option>
+              </select>
+            </label>
+            <input id="filterInput" type="search" placeholder="Filter path or person" />
+          </div>
+        </header>
+
+        <section id="clusterGrid" class="cluster-grid" aria-live="polite"></section>
+      </main>
+
+      <aside class="detail-pane">
+        <div class="detail-header">
+          <h2 id="detailTitle">No cluster selected</h2>
+          <p id="detailMeta">Run a scan to review correlated faces.</p>
+        </div>
+        <div id="faceList" class="face-list"></div>
+      </aside>
+    </div>
+
+    <script src="/web/app.js"></script>
+  </body>
+</html>
